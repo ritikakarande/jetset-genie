@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jetset-genie"
+version = "1.0.0"
+description = "Tells you whether you can leave the airport during a layover, and when to head back."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2", "requests>=2.31", "pillow>=10", "ddgs>=9"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+jetset-genie = "jetset_genie:main"
+
+[tool.setuptools]
+py-modules = ["jetset_genie"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["UP045"]  # Optional[X] reads better than X | None in the pydantic models
